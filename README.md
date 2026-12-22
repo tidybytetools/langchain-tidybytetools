@@ -1,5 +1,9 @@
 # langchain-tidybytetools
 
+[![PyPI version](https://img.shields.io/pypi/v/langchain-tidybytetools)](https://pypi.org/project/langchain-tidybytetools/)
+[![License: MIT](https://img.shields.io/github/license/tidybytetools/langchain-tidybytetools)](LICENSE)
+[![Python versions](https://img.shields.io/pypi/pyversions/langchain-tidybytetools)](https://pypi.org/project/langchain-tidybytetools/)
+
 **Get clean Markdown and real tables out of PDFs for your LangChain app. Free, runs on your computer, nothing is uploaded.**
 
 Most PDF loaders give you one long blob of text. Tables turn into a mess of numbers, and your RAG answers get the numbers wrong. This package gives you:
@@ -63,12 +67,31 @@ It does **not** read scanned images unless you install an OCR engine (see [doc2m
 
 Both loaders accept one path or a list of paths. Files over 200 MB are refused (change `langchain_tidybytetools.loaders.MAX_FILE_MB` if you need more). Missing files raise a clear `FileNotFoundError`.
 
+## Benchmark
+
+We test our free tools against popular free tools on the same messy files, and publish every result, wins and losses. From the Dec 21, 2026 run:
+
+| Job | Tidy Byte Tools | Compared with |
+| --- | --- | --- |
+| PDF to Markdown, cold start | 0.08 s (doc2md-lite) | 8 s (Docling) |
+| Running headers, footers and watermarks left in PDFs | 0 of 12 | 3 of 12 (Docling) |
+| PDF table cells in the right place | 100% | 83.3% (Docling) |
+| Markdown chunking: broken tables / broken code blocks | 0 / 0 (md-chunk-lite) | 20 / 10 (LangChain header + recursive splitter) |
+
+See the full results and method at [tidybytetools.com/benchmarks](https://tidybytetools.com/benchmarks/?utm_source=github&utm_medium=readme&utm_campaign=langchain-tidybytetools).
+
 ## Need more?
 
 Built on our free tools [pdf-table-pull-lite](https://github.com/tidybytetools/pdf-table-pull-lite), [doc2md-lite](https://github.com/tidybytetools/doc2md-lite) and [md-chunk-lite](https://github.com/tidybytetools/md-chunk-lite).
 For big batches in the cloud, scanned PDFs and Excel output, use the paid versions on Apify: [PDF Table Pull](https://apify.com/tidybytetools/pdf-table-pull), [Doc to Markdown](https://apify.com/tidybytetools/doc-to-markdown), [Markdown RAG Chunker](https://apify.com/tidybytetools/markdown-rag-chunker). Try them in your browser first at [tidybytetools.com/tools](https://tidybytetools.com/tools/).
 
-Also for LlamaIndex: [llama-index-tidybytetools](https://github.com/tidybytetools/llama-index-tidybytetools).
+## More from Tidy Byte Tools
+
+- Website and free browser tools: [tidybytetools.com](https://tidybytetools.com/?utm_source=github&utm_medium=readme&utm_campaign=langchain-tidybytetools) · [tidybytetools.com/tools](https://tidybytetools.com/tools/?utm_source=github&utm_medium=readme&utm_campaign=langchain-tidybytetools)
+- Benchmark: [tidybytetools.com/benchmarks](https://tidybytetools.com/benchmarks/?utm_source=github&utm_medium=readme&utm_campaign=langchain-tidybytetools)
+- MCP servers for AI helpers: [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=tidybytetools)
+- n8n: [n8n-nodes-tidybytetools](https://github.com/tidybytetools/n8n-nodes-tidybytetools)
+- LlamaIndex: [llama-index-tidybytetools](https://github.com/tidybytetools/llama-index-tidybytetools)
 
 ## License
 
